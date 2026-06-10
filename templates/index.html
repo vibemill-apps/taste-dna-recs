@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Match - Find Your Next Favorite Song</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Vibe Match</h1>
+        <p class="subtitle">Discover songs matched to your taste DNA.</p>
+        
+        <form id="preferences-form" method="POST">
+            <div class="tag-group">
+                <label>Genres:</label>
+                <div class="tag-options">
+                    {% for genre in ["pop", "rock", "hip-hop", "electronic", "r&b", "indie", "jazz", "metal", "country", "folk"] %}
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="tags" value="{{ genre }}" {% if genre in preferences %}checked{% endif %}>
+                        {{ genre }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="tag-group">
+                <label>Production Style:</label>
+                <div class="tag-options">
+                    {% for style in ["lo-fi", "analog", "digital", "synth", "acoustic", "live", "studio", "sample-based", "minimal", "distorted"] %}
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="tags" value="{{ style }}" {% if style in preferences %}checked{% endif %}>
+                        {{ style }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="tag-group">
+                <label>Lyrical Themes:</label>
+                <div class="tag-options">
+                    {% for theme in ["love", "party", "hope", "nostalgia", "rebellion", "introspection", "nature", "escape", "youth", "adventure"] %}
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="tags" value="{{ theme }}" {% if theme in preferences %}checked{% endif %}>
+                        {{ theme }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="tag-group">
+                <label>Era:</label>
+                <div class="tag-options">
+                    {% for era in ["1920s", "1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"] %}
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="tags" value="{{ era }}" {% if era in preferences %}checked{% endif %}>
+                        {{ era }}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <button type="submit" class="btn">Find My Vibe</button>
+        </form>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <!-- Loading indicator -->
+        <div id="loading-indicator" class="loading-container" style="display:none;">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+
+        <div id="results-area">
+        {% if songs %}
+            <h2>Your Song Recommendations</h2>
+            <div class="results-grid">
+            {% for song in songs %}
+                <div class="song-card" data-song-id="{{ song.id }}">
+                    <div class="song-info">
+                        <h3>{{ song.title }}</h3>
+                        <p class="artist">by {{ song.artist }}</p>
+                        <p class="description">{{ song.description }}</p>
+                        <div class="tags">
+                            <span class="tag">{{ song.genre }}</span>
+                            <span class="tag">{{ song.era }}</span>
+                            <span class="tag">{{ song.production_style }}</span>
+                        </div>
+                        <p class="explanation">{{ song.explanation }}</p>
+                    </div>
+                    <div class="actions">
+                        <button class="thumb-btn up" onclick="sendFeedback({{ song.id }}, true)">👍</button>
+                        <button class="thumb-btn down" onclick="sendFeedback({{ song.id }}, false)">👎</button>
+                        <button class="community-btn" onclick="showCommunity({{ song.id }})">View Community</button>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        {% endif %}
+        </div>
+    </div>
+
+    <!-- Modal for community -->
+    <div id="community-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Community Matches</h2>
+            <div id="community-list"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+<!-- idk -->
