@@ -3,7 +3,7 @@ body {
     background: linear-gradient(135deg, #1e1e2f, #2a2a40);
     color: #eee;
     margin: 0;
-    padding: 22px;
+    padding: 24px;
 }
 .container {
     max-width: 900px;
